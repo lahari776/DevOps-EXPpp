@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 7px;
+            border: 1px solid #999;
+            border-radius: 4px;
+        }
+
+        .radio-group {
+            margin-bottom: 12px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            let pass = document.getElementById("password").value;
+            let conpass = document.getElementById("conpassword").value;
+
+            if (pass !== conpass) {
+                alert("Passwords do not match!");
+                return false;
+            }
+            alert("Registration Successful!");
+        return false;  
+
+        }
+    </script>
+
+</head>
+<body>
+
+<h1>Registration Form</h1>
+
+<div class="container">
+<form action="thankyou.html" method="post" onsubmit="return validateForm()">
+
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" name="fname" required>
+        </div>
+
+        <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" name="lname" required>
+        </div>
+
+        <div class="form-group">
+            <label>User Name</label>
+            <input type="text" id="uname" name="uname" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+        </div>
+
+        <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+        </div>
+
+        <div class="form-group">
+            <label>State</label>
+            <input type="text" id="state" name="state" required>
+        </div>
+
+        <div class="form-group">
+            <label>Country</label>
+            <input type="text" id="country" name="country" required>
+        </div>
+
+        <div class="radio-group">
+            <label>Gender:</label>
+            <input type="radio" name="gender" value="Male" required> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> Other
+        </div>
+
+        <div class="form-group">
+            <label>Course</label>
+            <select name="Course" required>
+                <option value="">-- Select --</option>
+                <option>CSE</option>
+                <option>ECE</option>
+                <option>EEE</option>
+                <option>IT</option>
+                <option>AIML</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="conpassword" name="conpassword" required>
+        </div>
+
+        <input type="submit" value="Register">
+    </form>
+</div>
+
+</body>
+</html>
